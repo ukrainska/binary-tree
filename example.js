@@ -5,3 +5,14 @@ class Node {
         this.left = null;
     }
 }
+
+class Tree {
+    constructor(array) {
+        this.array = array;
+        this.root = buildTree();
+    }
+
+    buildTree(array) {
+        
+    }
+}
