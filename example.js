@@ -47,5 +47,66 @@ class Tree {
         return false;
     }
 
-    
+    insert(value) {
+        const newNode = new Node(value);
+
+        if(this.root === null) {
+            this.root = newNode;
+            return;
+        }
+
+        let current = this.root;
+
+        while(true) {
+            if (value === current.data) {
+                return;
+            }
+
+            if(value < current.data) {
+                if(current.left === null) {
+                    current.left = newNode;
+                    return;
+                }
+                current = current.left;
+            } else {
+                if(current.right === null) {
+                    current.right = newNode;
+                    return;
+                }
+
+                current = current.right;
+            }
+        }
+    }
+
+    deleteItem(value) {
+        this.root = this.deleteItemRec(this.root, value);
+    }
+
+    deleteItemRec(root, value) {
+        if (root === null) return null;
+
+        if (value < root.data) {
+            root.left = this.deleteItemRec(root.left,value);
+        } else if (value > root.data) {
+            root.right = this.deleteItemRec(root.right,value);
+        } else {
+            if (root.left === null && root.right === null) {
+                return null;
+            }
+
+            if (root.left === null) {
+                return root.right;
+            }
+
+            if (root.right === null) {
+                return root.left;
+            }
+
+            const successor = this.findMin(root.right);
+            root.data = successor.data;
+            root.right = this.deleteItemRec(root.right, successor.data);
+        }
+        return root;
+    }
 }
